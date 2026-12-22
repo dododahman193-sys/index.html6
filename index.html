@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <style>
+        :root {
+    --bg-dark: #1a0b0d;
+    --bg-card: #2b1216;
+    --primary: #ef4444;
+    --primary-hover: #f87171;
+    --text: #f8eded;
+    --text-muted: #e2b4b9;
+    --radius: 12px;
+    --space-sm: 12px;
+    --space-md: 24px;
+    --space-lg: 60px;
+    --transition: all 0.3s ease;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 40px;
+    background-color: rgba(26, 11, 13, 0.94);
+    border-bottom: 1px solid #5c1922;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 24px;
+}
+
+.nav-link {
+    position: relative;
+    color: var(--text);
+    text-decoration: none;
+    padding-bottom: 4px;
+    transition: color 0.3s ease;
+}
+
+.nav-link::after {
+    content: "";
+    display: block;
+    height: 2px;
+    background: var(--primary);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s ease;
+}
+
+.nav-link:hover {
+    color: var(--primary-hover);
+}
+
+.nav-link:hover::after {
+    transform: scale(1);
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 80px 20px;
+    background: linear-gradient(135deg, var(--bg-dark), #6b141f);
+}
+
+.hero-content {
+    max-width: 720px;
+}
+
+.hero-greeting {
+    color: var(--primary-hover);
+    margin-bottom: var(--space-sm);
+    animation: fadeInUp 0.7s ease-out 0.1s both;
+}
+
+.hero-title {
+    font-size: 42px;
+    margin-bottom: var(--space-sm);
+    animation: fadeInUp 0.7s ease-out 0.25s both;
+}
+
+.hero-subtitle {
+    font-size: 20px;
+    color: #fca5a5;
+    margin-bottom: var(--space-sm);
+    animation: fadeInUp 0.7s ease-out 0.4s both;
+}
+
+.hero-desc {
+    color: var(--text-muted);
+    margin-bottom: var(--space-md);
+    animation: fadeInUp 0.7s ease-out 0.55s both;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    animation: fadeInUp 0.7s ease-out 0.7s both;
+}
+
+.btn {
+    padding: 12px 24px;
+    border-radius: var(--radius);
+    text-decoration: none;
+    font-weight: bold;
+    transition: var(--transition);
+}
+
+.btn.primary {
+    background-color: var(--primary);
+    color: #ffffff;
+}
+
+.btn.primary:hover {
+    background-color: #dc2626;
+    transform: translateY(-2px);
+}
+
+.btn.secondary {
+    border: 1px solid var(--primary-hover);
+    color: var(--primary-hover);
+}
+
+.btn.secondary:hover {
+    background-color: rgba(239, 68, 68, 0.15);
+}
+
+.skills-section,
+.projects-section {
+    padding: var(--space-lg) 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.projects-section {
+    animation-delay: 0.4s;
+}
+
+@supports (animation-timeline: view()) {
+    .skills-section,
+    .projects-section {
+        animation: fadeInUp 0.8s ease-out both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 30%;
+    }
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.section-header h2 {
+    font-size: 30px;
+    color: var(--primary-hover);
+    margin-bottom: 6px;
+}
+
+.section-header p {
+    color: var(--text-muted);
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.skill-card {
+    background-color: var(--bg-card);
+    border: 1px solid #7f2a35;
+    border-radius: var(--radius);
+    padding: 22px;
+    transition: var(--transition);
+}
+
+.skill-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(239, 68, 68, 0.35);
+    border-color: var(--primary);
+}
+
+.skill-card h3 {
+    color: #fca5a5;
+    margin-bottom: 8px;
+}
+
+.skill-card p {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+.project-card {
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid #7f2a35;
+    background-color: var(--bg-card);
+}
+
+.project-card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.project-card:hover img {
+    transform: scale(1.06);
+}
+
+.project-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(26, 11, 13, 0.88);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    gap: 10px;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.project-card:hover .project-overlay {
+    opacity: 1;
+}
+
+.project-btn {
+    padding: 8px 20px;
+    border-radius: 8px;
+    background-color: var(--primary);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    transition: var(--transition);
+}
+
+.project-btn:hover {
+    background-color: #dc2626;
+}
+
+.contact-section {
+    text-align: center;
+    padding: 60px 20px 35px;
+    background-color: #120608;
+    border-top: 1px solid #5c1922;
+}
+
+.contact-section h2 {
+    font-size: 28px;
+    color: var(--primary-hover);
+    margin-bottom: 8px;
+}
+
+.contact-section p {
+    color: var(--text-muted);
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin: 22px 0;
+}
+
+.contact-links a {
+    color: #fca5a5;
+    text-decoration: none;
+    border: 1px solid #7f2a35;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+.contact-links a:hover {
+    background-color: var(--primary);
+    color: #ffffff;
+}
+
+.footer-note {
+    font-size: 13px;
+    color: #c28e95;
+}
+.project-card img {
+    width: 100%;
+    height: 240px;
+    object-fit: contain;
+    background-color: var(--bg-dark);
+    padding: 8px;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 12px;
+        padding: 14px 20px;
+    }
+
+    .hero-title {
+        font-size: 32px;
+    }
+}
+
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرض أعمالي - دعاء خليل دهمان | مصممة جرافيك</title>
+    <link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">معرض أعمالي</div>
+        <ul class="nav-links">
+            <li><a href="#hero" class="nav-link">الرئيسية</a></li>
+            <li><a href="#skills" class="nav-link">المهارات</a></li>
+            <li><a href="#projects" class="nav-link">المشاريع</a></li>
+            <li><a href="#contact" class="nav-link">تواصل معي</a></li>
+        </ul>
+    </nav>
+
+    <header id="hero" class="hero">
+        <div class="hero-content">
+            <p class="hero-greeting">مرحباً، أنا</p>
+            <h1 class="hero-title">دعاء خليل دهمان</h1>
+            <h2 class="hero-subtitle">مصممة جرافيك | طالبة نظم معلومات إدارية</h2>
+            <p class="hero-desc">
+                أصمم هويات بصرية، بوسترات، ومنشورات سوشيال ميديا بأسلوب حديث يجمع بين الذوق الفني وتنظيم المعلومات. جامعة الأقصى (2320224413).
+            </p>
+            <div class="hero-actions">
+                <a href="#projects" class="btn primary">شاهد أعمالي</a>
+                <a href="#contact" class="btn secondary">تواصل معي</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="skills" class="skills-section">
+            <div class="section-header">
+                <h2>مهاراتي</h2>
+                <p>الأدوات والمهارات التي أعمل بها في التصميم</p>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Adobe Photoshop</h3>
+                    <p>معالجة الصور، دمج العناصر، وتصميم الحملات</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Adobe Illustrator</h3>
+                    <p>تصميم الشعارات، الفيكتور، والهويات البصرية</p>
+                </div>
+                <div class="skill-card">
+                    <h3>تصميم السوشيال ميديا</h3>
+                    <p>بوسترات، ستوريات، وكاروسيل متناسق</p>
+                </div>
+                <div class="skill-card">
+                    <h3>تنسيق الألوان والخطوط</h3>
+                    <p>اختيار لوحات ألوان متوازنة وتايبوغرافي واضح</p>
+                </div>
+                <div class="skill-card">
+                    <h3>تصميم المطبوعات</h3>
+                    <p>فلاير، كروت شخصية، وبروشورات</p>
+                </div>
+                <div class="skill-card">
+                    <h3>HTML &amp; CSS</h3>
+                    <p>تطبيق التصاميم على صفحات ويب بسيطة</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="projects-section">
+            <div class="section-header">
+                <h2>مشاريعي</h2>
+                <p>بعض أعمالي التصميمية الحديثة</p>
+            </div>
+            <div class="projects-grid">
+                <article class="project-card">
+                    <img src="img/DOAA.png" width="30%">
+                    <div class="project-overlay">
+                        <a href="#contact" class="project-btn">عرض</a>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <img src="img/doaa1.png" width="30%">
